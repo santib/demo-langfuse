@@ -1,0 +1,7 @@
+<div id="message_<%= message.id %>" class="message message--tool message--error">
+  <div class="message-label"><%= title.presence || "Error" %></div>
+  <pre class="message-pre"><%= error_message %></pre>
+  <div class="message-meta">
+    <%= message.created_at&.strftime("%I:%M %p") %>
+  </div>
+</div>

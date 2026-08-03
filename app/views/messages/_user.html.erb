@@ -1,0 +1,7 @@
+<% user ||= local_assigns[:message] %>
+<div id="message_<%= user.id %>" class="message message--user">
+  <div id="message_<%= user.id %>_content" class="message-content"><%= user.content %></div>
+  <div class="message-meta">
+    <%= user.created_at&.strftime("%I:%M %p") %>
+  </div>
+</div>

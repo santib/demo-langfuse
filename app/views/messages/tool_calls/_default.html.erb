@@ -1,0 +1,7 @@
+<div id="message_<%= tool_calls.id %>" class="message message--tool">
+  <div class="message-label">Tool Call</div>
+  <pre class="message-pre"><%= tool_call.name %>(<%= tool_call.arguments.map { |k, v| "#{k}: #{v.inspect}" }.join(", ") %>)</pre>
+  <div class="message-meta">
+    <%= tool_calls.created_at&.strftime("%I:%M %p") %>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+<% system ||= local_assigns[:message] %>
+<div id="message_<%= system.id %>" class="message message--system">
+  <div class="message-content"><%= system.content %></div>
+</div>

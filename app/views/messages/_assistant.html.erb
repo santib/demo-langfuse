@@ -1,0 +1,15 @@
+<% assistant ||= local_assigns[:message] %>
+<div id="message_<%= assistant.id %>" class="message message--assistant">
+  <div id="message_<%= assistant.id %>_content" class="message-content"><%= assistant.content_raw ? assistant.content_raw["response"] : assistant.content %></div>
+  <% if assistant.trace_id.present? %>
+    <div class="feedback">
+      <%= button_to "👍", feedback_chat_message_path(assistant.chat, assistant, value: "up"),
+          class: "feedback-btn#{' feedback-btn--on' if assistant.feedback == true}" %>
+      <%= button_to "👎", feedback_chat_message_path(assistant.chat, assistant, value: "down"),
+          class: "feedback-btn#{' feedback-btn--on' if assistant.feedback == false}" %>
+    </div>
+  <% end %>
+  <div class="message-meta">
+    <%= assistant.created_at&.strftime("%I:%M %p") %>
+  </div>
+</div>

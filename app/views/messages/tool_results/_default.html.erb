@@ -1,0 +1,15 @@
+<% error_message = tool.tool_error_message %>
+<% if error_message.present? %>
+  <%= render "messages/error",
+    message: tool,
+    title: "Tool Result Error",
+    error_message: error_message %>
+<% else %>
+  <div id="message_<%= tool.id %>" class="message message--tool">
+    <div class="message-label">Tool Result</div>
+    <pre class="message-pre"><%= tool.content.presence || "(no output)" %></pre>
+    <div class="message-meta">
+      <%= tool.created_at&.strftime("%I:%M %p") %>
+    </div>
+  </div>
+<% end %>

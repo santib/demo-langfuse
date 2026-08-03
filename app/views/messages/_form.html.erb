@@ -1,0 +1,23 @@
+<%= form_with(model: message, url: [@chat, message], id: "new_message", data: { controller: "composer", action: "keydown->composer#submitOnEnter" }) do |form| %>
+  <% if message.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(message.errors.count, "error") %> prohibited this message from being saved:</h2>
+
+      <ul>
+        <% message.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="composer">
+    <%= form.text_area :content, rows: 1, placeholder: "Message...", autofocus: true,
+        data: { composer_target: "input", action: "input->composer#grow" } %>
+    <%= form.button type: :submit, class: "send" do %>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+      </svg>
+    <% end %>
+  </div>
+<% end %>
